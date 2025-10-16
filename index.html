@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Income & Expense Tracker</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="overlay"></div>
+
+  <div class="container">
+    <!-- HEADER -->
+    <header class="header">
+      <div class="brand">
+        <button class="menu-btn" id="menu-btn">☰</button>
+        <span class="logo"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAJQAAACUCAMAAABC4vDmAAAAY1BMVEX///8AAABzc3P09PTZ2dlJSUn8/Pzv7+9+fn7Ozs7W1tbFxcX5+fno6Ojg4ODS0tKVlZWtra0uLi5AQEC5ubk1NTWnp6egoKCGhoZPT09jY2MbGxtcXFy/v78oKCgUFBQLCwvEw2R0AAACcUlEQVR4nO2a65KjIBBG8QbeMGouamI28/5POSYOispk3aoUTdV+55+mSk4h6cZuGAMAAAAAAAAAAAAAAAAAwP8ID4SUwoSUAaeSEsW98eMtfnWQOZHUQJCWN2/NsZJU86Q4nVdO3YHYiA1Tclk61RmjnqcB4S+kSmqfJ5w1utM5oxYaSY6a1FVS64yEkSblB9Q6I5DaC6T24ohUIISWcN2QSnvPa8WUTZyQKvrn6O107YTU6eu1GZhCtxtSr9G7wimpsHsluWmD4oQUuw+7zfOceN2QYvwQalduSD1fHJ+3l25IrYDUXiC1F0jtBVJ7gdReILUXYinOuaH2RCvF8yDIt8VMSimZlP25juJTsRqXTkpWnRr30aYuSHGWLmqIxwtj9DvPpPOW6JXNlEYq7L01zTxVNFJBu3Hy6mSyopG6b52Gj9HpZxIpEZuk6rtRKrbUlAn/mKTmsstCqn33pA9ifHvDixJKmkCKX8xSvSq76DP1uNiRykuzVKfieqb1sWx1Qf4qVWktv85SF4Q3v0ipyosufX37qA+SmaXUQg+0tDgsKUvNvl9Cgkp/ehOrFm+f9EHMwXNa0vqf07flNJYTt2/vJ3RLfVNjsdlnmqpbooy/5pu2wvmLItpIqSAptF1NLay2tNP1Wi/V8Hq8sN0+lsvTB5X61iq0m4391r82JddCRaNEc2oJPkMZO/ldFEV9OSTinG+dBNUhCT5v4TjLs3pSepRu1BDEZXY6VtQ2I4n/mJxi8jM3L8J4znjXO9lymuGyus5KcWItCb+jKPsxlt76MnmecyOfJnfhP1B7AAAAAAAAAAAAAAAAAPgHvgE73hi/C18SgwAAAABJRU5ErkJggg==" alt=""></span>
+        <div>
+          <h1>Income & Expense Tracker</h1>
+          <p class="muted">Track your money with ease — smart, simple, and stylish.</p>
+        </div>
+      </div>
+
+      <div class="summary">
+        <div class="card income-card">
+          <small>Total Income</small>
+          <div id="total-income">₹0</div>
+        </div>
+        <div class="card expense-card">
+          <small>Total Expense</small>
+          <div id="total-expense">₹0</div>
+        </div>
+        <div class="card balance-card">
+          <small>Net Balance</small>
+          <div id="net-balance">₹0</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+      <!-- SIDEBAR -->
+      <aside id="sidebar" class="sidebar">
+        <div class="sidebar-header">
+          <h3>Quick Filters</h3>
+          <button id="close-sidebar" class="close-btn">✖</button>
+        </div>
+
+        <div class="filters">
+          <input type="radio" id="f-all" name="filter" value="all" checked>
+          <label for="f-all">All</label>
+          <input type="radio" id="f-income" name="filter" value="income">
+          <label for="f-income">Income</label>
+          <input type="radio" id="f-expense" name="filter" value="expense">
+          <label for="f-expense">Expense</label>
+        </div>
+
+        <div class="form-panel">
+          <h2 id="form-title">Add Transaction</h2>
+          <form id="transaction-form" novalidate>
+            <label>Description</label>
+            <input id="description" type="text" placeholder="e.g., Grocery shopping" required>
+
+            <label>Amount</label>
+            <input id="amount" type="number" step="0.01" placeholder="e.g., 1200" required>
+
+            <label>Date</label>
+            <input id="date" type="date" required>
+
+            <label>Category</label>
+            <select id="category" required>
+              <option value="">Select Category</option>
+              <option value="Salary">💼 Salary</option>
+              <option value="Freelance">🧑‍💻 Freelance</option>
+              <option value="Food">🍔 Food</option>
+              <option value="Bills">📱 Bills</option>
+              <option value="Shopping">🛍️ Shopping</option>
+              <option value="Travel">✈️ Travel</option>
+              <option value="Other">📦 Other</option>
+            </select>
+
+            <div class="type-row">
+              <input type="radio" id="t-income" name="type" value="income" checked>
+              <label for="t-income">Income</label>
+              <input type="radio" id="t-expense" name="type" value="expense">
+              <label for="t-expense">Expense</label>
+            </div>
+
+            <div class="actions">
+              <button type="submit" id="submit-btn" class="btn primary">Add</button>
+              <button type="button" id="reset-btn" class="btn ghost">Reset</button>
+            </div>
+
+            <input type="hidden" id="edit-id" value="">
+          </form>
+        </div>
+      </aside>
+
+      <!-- TRANSACTION LIST -->
+      <section class="transactions">
+        <div class="list-header">
+          <h2>Recent Transactions</h2>
+        </div>
+        <ul id="transaction-list" class="transaction-list"></ul>
+        <p id="empty-note" class="empty-note">No transactions yet — add one using the form.</p>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <p>💡 <strong>Tip:</strong> All data is saved locally — safe & private.</p>
+      <p>Created with ❤️ to improve UI & JS skills.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
